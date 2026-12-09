@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pulseras E/G - Artesanía Auténtica</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+  body { background: #f4f6f8; color: #333; line-height: 1.5; }
+
+  /* HEADER */
+  header { background: #fff; border-bottom: 2px solid #e0e0e0; position: sticky; top: 0; z-index: 100; }
+  .header-top { display: flex; justify-content: space-between; align-items: center; padding: 0.8rem 2rem; max-width: 1200px; margin: auto; gap: 1rem; flex-wrap: wrap; }
+  .logo { font-size: 1.8rem; font-weight: 900; color: #43a047; font-style: italic; letter-spacing: -1px; }
+  .logo span { color: #333; }
+  
+  /* BUSCADOR */
+  .buscador { flex: 1; max-width: 500px; display: flex; background: #f0f0f0; border-radius: 25px; padding: 0.5rem 1rem; align-items: center; }
+  .buscador input { border: none; background: transparent; outline: none; width: 100%; font-size: 0.95rem; margin-left: 0.5rem; }
+
+  /* ACCIONES DERECHA */
+  .acciones { display: flex; align-items: center; gap: 1rem; }
+  .cuenta { display: flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; color: #333; cursor: pointer; }
+  .btn-carrito { background: #ff6b00; color: #fff; border: none; padding: 0.6rem 1.2rem; border-radius: 20px; font-weight: bold; font-size: 0.95rem; cursor: pointer; display: flex; align-items: center; gap: 0.5rem; }
+  .btn-carrito:hover { background: #e65c00; }
+  .badge { background: #fff; color: #ff6b00; border-radius: 50%; padding: 0.1rem 0.4rem; margin-left: 0.5rem; font-size: 0.8rem; }
+
+  /* NAVEGACIÓN */
+  .nav-categorias { background: #e8f5e9; display: flex; align-items: center; justify-content: center; padding: 0.6rem; border-bottom: 1px solid #ccc; gap: 2rem; font-size: 0.9rem; }
+  .nav-categorias a { color: #333; text-decoration: none; font-weight: 500; }
+  .nav-categorias a:hover { color: #43a047; }
+
+  /* BANNER PRINCIPAL */
+  .hero { background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('img/foto7.jpg') center/cover; color: #fff; text-align: center; padding: 5rem 2rem; margin-bottom: 2rem; }
+  .hero h1 { font-size: 2.5rem; margin-bottom: 1rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.7); }
+  .hero p { font-size: 1.1rem; margin-bottom: 2rem; text-shadow: 1px 1px 3px rgba(0,0,0,0.7); }
+  .hero .btn { background: #43a047; color: #fff; padding: 0.8rem 2rem; border-radius: 25px; text-decoration: none; font-weight: bold; font-size: 1rem; }
+
+  /* SECCIONES */
+  section { max-width: 1200px; margin: auto; padding: 2rem; }
+  h2 { color: #43a047; font-size: 1.6rem; margin-bottom: 1.5rem; border-bottom: 2px solid #e0e0e0; padding-bottom: 0.5rem; }
+
+  /* PRODUCTOS */
+  .productos { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.5rem; }
+  .producto { background: #fff; border-radius: 8px; border: 1px solid #e0e0e0; padding: 1rem; text-align: center; transition: transform 0.2s, box-shadow 0.2s; position: relative; display: flex; flex-direction: column; justify-content: space-between; }
+  .producto:hover { transform: translateY(-5px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+  .producto img { width: 100%; height: 200px; object-fit: contain; background-color: #f9f9f9; border-radius: 6px; margin-bottom: 1rem; }
+  .producto h3 { font-size: 1rem; color: #333; margin-bottom: 0.5rem; min-height: 40px; }
+  .producto .precio { color: #ff6b00; font-weight: bold; font-size: 1.3rem; margin-bottom: 1rem; }
+  .producto button { background: #fff; color: #43a047; border: 2px solid #43a047; padding: 0.6rem; border-radius: 8px; width: 100%; font-weight: bold; cursor: pointer; transition: 0.3s; }
+  .producto button:hover { background: #43a047; color: #fff; }
+
+  /* HISTORIA Y TEST */
+  .principios { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+  .principio { background: #fff; padding: 1.5rem; border-radius: 8px; border-left: 4px solid #43a047; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+  .principio h3 { color: #333; margin-bottom: 0.5rem; font-size: 1.1rem; }
+
+  #test-contenedor { background: #fff; padding: 2rem; border-radius: 8px; max-width: 600px; margin: auto; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+  #opciones button { display: block; width: 100%; margin: 0.5rem 0; padding: 1rem; border: 1px solid #ccc; background: #f9f9f9; border-radius: 8px; cursor: pointer; text-align: left; font-size: 1rem; }
+  #opciones button:hover { background: #e8f5e9; border-color: #43a047; }
+  .oculto { display: none; }
+
+  /* OFERTAS */
+  .ofertas-lista { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
+  .oferta-card { background: #fff; border: 1px dashed #ff6b00; padding: 1rem 1.5rem; border-radius: 8px; text-align: center; color: #333; min-width: 250px; }
+  .oferta-card strong { color: #43a047; display: block; font-size: 1.1rem; margin-bottom: 0.3rem; }
+  .btn-descarga { background:#ff6b00; color:#fff; padding:0.8rem 2rem; border-radius:6px; text-decoration:none; font-weight:bold; display: inline-block; margin-top: 1rem; }
+
+  /* MAPA Y CONTACTO */
+  .contacto-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .mapa-caja { background: #fff; padding: 1rem; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+  .mapa-caja h3 { margin-bottom: 1rem; color: #333; }
+  .mapa-caja iframe { border-radius: 6px; }
+  
+  .info-contacto { background: #fff; padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+  .info-contacto h3 { color: #333; margin-bottom: 0.5rem; }
+  .info-contacto p { font-size: 0.9rem; color: #666; margin-bottom: 1rem; }
+  .redes-sociales { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 1.5rem; }
+  .btn-red { padding: 0.6rem 1rem; border-radius: 25px; text-decoration: none; color: #fff; font-weight: bold; font-size: 0.9rem; display: flex; align-items: center; gap: 0.5rem; transition: transform 0.2s; }
+  .btn-red:hover { transform: translateY(-3px); }
+  .instagram { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); }
+  .tiktok { background: #000; }
+  .facebook { background: #1877F2; }
+  .whatsapp { background: #25D366; }
+
+  #contacto form { display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem; }
+  #contacto h3 { color: #333; }
+  #contacto input, #contacto textarea { padding: 0.8rem; border: 1px solid #ccc; border-radius: 6px; font-family: inherit; }
+  #contacto button { background: #43a047; color: #fff; border: none; padding: 0.8rem; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 1rem; }
+  #mensaje-envio { color: #43a047; font-weight: bold; text-align: center; }
+
+  /* CARRITO LATERAL */
+  #carrito-panel { position: fixed; top: 0; right: -350px; width: 320px; height: 100%; background: #fff; box-shadow: -4px 0 15px rgba(0,0,0,0.2); padding: 1.5rem; overflow-y: auto; z-index: 200; transition: right 0.3s ease; }
+  #carrito-panel.abierto { right: 0; }
+  #carrito-panel h3 { margin-bottom: 1rem; color: #43a047; }
+  .item { display: flex; justify-content: space-between; align-items: center; margin: 0.8rem 0; border-bottom: 1px solid #eee; padding-bottom: 0.5rem; font-size: 0.9rem; }
+  .item button { width: 28px; height: 28px; border: 1px solid #ccc; background: #f5f5f5; border-radius: 4px; cursor: pointer; }
+  .total-carrito { font-size:1.2rem; font-weight:bold; margin-top:1rem; }
+  #carrito-panel > button { width: 100%; margin: 0.5rem 0; padding: 0.8rem; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; }
+  #btn-vaciar { background: #e0e0e0; color: #333; }
+  #btn-checkout { background: #ff6b00; color: #fff; }
+  .btn-seguir { background: none; border: none; text-decoration: underline; cursor: pointer; }
+
+  /* CHATBOT */
+  #abrir-chat { position: fixed; bottom: 20px; right: 20px; width: 60px; height: 60px; border-radius: 50%; background: #43a047; color: #fff; border: none; font-size: 1.5rem; cursor: pointer; z-index: 300; box-shadow: 0 4px 10px rgba(0,0,0,0.3); display: flex; justify-content: center; align-items: center; }
+  #chatbot { position: fixed; bottom: 90px; right: 20px; width: 320px; max-width: 90%; background: #fff; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.2); display: none; flex-direction: column; z-index: 300; overflow: hidden; }
+  #chatbot.activo { display: flex; }
+  #chatbot-header { background: #43a047; color: #fff; padding: 1rem; display: flex; justify-content: space-between; align-items: center; font-weight: bold; }
+  #chatbot-header button { background: none; border: none; color: #fff; cursor: pointer; font-size: 1.2rem; }
+  #chatbot-mensajes { padding: 1rem; height: 200px; overflow-y: auto; font-size: 0.9rem; background: #f9f9f9; }
+  #chatbot-opciones { padding: 1rem; background: #fff; border-top: 1px solid #eee; }
+  #chatbot-opciones button { display: block; width: 100%; margin: 0.4rem 0; padding: 0.6rem; border: 1px solid #43a047; background: #fff; color: #43a047; border-radius: 20px; cursor: pointer; font-size: 0.9rem; font-weight: bold; }
+  #chatbot-opciones button:hover { background: #43a047; color: #fff; }
+
+  footer { background: #333; color: #ccc; text-align: center; padding: 2rem; font-size: 0.9rem; margin-top: 3rem; }
+
+  @media (max-width: 768px) {
+    .header-top { flex-direction: column; align-items: stretch; }
+    .buscador { max-width: 100%; order: 3; margin-top: 1rem; }
+    .contacto-grid { grid-template-columns: 1fr; }
+    .nav-categorias { gap: 1rem; flex-wrap: wrap; font-size: 0.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="logo">Pulseras <span>E/G</span></div>
+    <div class="buscador">
+      <input type="text" placeholder="¿Qué pulsera estás buscando?">
+    </div>
+    <div class="acciones">
+      <div class="cuenta">
+        <span>👤</span>
+        <div>
+          <div style="font-weight:bold">Mi cuenta</div>
+          <div style="font-size:0.75rem; color:#666">Ingresar</div>
+        </div>
+      </div>
+      <button class="btn-carrito" id="btn-carrito">
+        🛒 Carrito <span class="badge" id="contador-carrito">0</span>
+      </button>
+    </div>
+  </div>
+  <div class="nav-categorias">
+    <a href="#inicio">Inicio</a>
+    <a href="#catalogo">Catálogo</a>
+    <a href="#historia">Nuestra Historia</a>
+    <a href="#test">Test: Tu estilo</a>
+    <a href="#ofertas">Ofertas y Cupones</a>
+    <a href="#contacto">Contacto</a>
+  </div>
+</header>
+
+<section id="inicio" class="hero">
+  <h1>Arte tejido a mano</h1>
+  <p>Descubre nuestras pulseras artesanales, únicas y llenas de color. Cada pieza tiene una historia.</p>
+  <a href="#catalogo" class="btn">Ver Colección</a>
+</section>
+
+<section id="catalogo">
+  <h2>CATEGORÍAS FAVORITAS</h2>
+  <div class="productos" id="lista-productos"></div>
+</section>
+
+<section id="historia">
+  <h2>Nuestra Historia</h2>
+  <div class="principios">
+    <div class="principio"><h3>1. Auténtica</h3><p>Nació de una mesa de trabajo, de hilos, mostacillas y horas de paciencia. Cada pieza tiene un porqué.</p></div>
+    <div class="principio"><h3>2. Real</h3><p>Pulseras artesanales tejidas a mano, de calidad media, a precio justo. Si un patrón varía, es natural. No mentimos.</p></div>
+    <div class="principio"><h3>3. Coherente</h3><p>Imagen, precio y trato coinciden. No apuntamos a mercados de lujo.</p></div>
+    <div class="principio"><h3>4. Clientes potenciales</h3><p>Para quien valora lo hecho a mano y prefiere una pieza con historia y cultura.</p></div>
+    <div class="principio"><h3>5. Trascendente</h3><p>Lo hecho a mano es rebeldía contra la moda rápida y la producción masiva.</p></div>
+    <div class="principio"><h3>6. Comunidad</h3><p>Llevar una Pulsera E/G es la llave a una comunidad de personas auténticas.</p></div>
+  </div>
+  
+  <!-- VIDEO STORYTELLING -->
+  <div style="grid-column: 1 / -1; text-align: center; margin-top: 2rem;">
+      <h3 style="color: #43a047; margin-bottom: 1rem;">Nuestro Storytelling en Video</h3>
+      <p style="margin-bottom: 1rem;">Haz clic en el botón para ver nuestro video de Storytelling.</p>
+      <!-- CAMBIA EL ENLACE AQUI POR TU ENLACE DE YOUTUBE -->
+      <a href="https://youtube.com/shorts/_BVTAQhNJk8?si=YtNwWw1qhJ7L7XBL" target="_blank" class="btn-descarga" style="text-decoration: none;">
+          Ver Video en YouTube
+      </a>
+  </div>
+</section>
+
+<section id="test">
+  <h2>¿Qué dice tu pulsera sobre ti?</h2>
+  <div id="test-contenedor">
+    <div id="pregunta-actual"></div>
+    <div id="opciones"></div>
+    <div id="resultado-test" class="oculto"></div>
+  </div>
+</section>
+
+<section id="ofertas">
+  <h2>Cupones y Beneficios</h2>
+  <div class="ofertas-lista">
+  <div class="oferta-card"><strong>Código ALMA10</strong> 10% en tu primera compra.</div>
+  <div class="oferta-card"><strong>Premio por compra</strong> Acumula 3 compras y llévate una de regalo.</div>
+  <div class="oferta-card"><strong>Recomienda y gana</strong> Comparte tu código y recibe 15% de descuento.</div>
+  </div>
+  <div style="text-align:center; margin-top: 1.5rem;">
+  <a href="flyer.pdf" target="_blank" class="btn-descarga">📄 Ver Flyer (PDF)</a>
+  </div>
+</section>
+
+<section id="contacto">
+  <h2>Contacto y Ubicación</h2>
+  <div class="contacto-grid">
+    <div class="mapa-caja">
+      <h3>Visítanos en nuestra tienda</h3>
+    <iframe src="https://maps.google.com/maps?q=8.7697,-81.7339&hl=es&z=9&output=embed" width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+      </div>
+    
+    <div class="info-contacto">
+      <h3>Redes Sociales y WhatsApp</h3>
+      <p>Síguenos para ver las nuevas colecciones y ofertas exclusivas:</p>
+      
+      <div class="redes-sociales">
+        <a href="https://instagram.com/pulseraseg" target="_blank" class="btn-red instagram"> Instagram</a>
+        <a href="https://tiktok.com/@pulseraseg" target="_blank" class="btn-red tiktok"> TikTok</a>        
+        <a href="https://facebook.com/pulseraseg" target="_blank" class="btn-red facebook"> Facebook</a>
+        <a href="https://wa.me/50765517708" target="_blank" class="btn-red whatsapp"> WhatsApp</a>
+      </div>
+
+      <form id="form-contacto">
+        <h3>¿Tienes dudas? Escríbenos</h3>
+        <input type="text" id="nombre" placeholder="Tu nombre" required>
+        <input type="email" id="correo" placeholder="Tu correo electrónico" required>
+        <textarea id="mensaje" placeholder="¿En qué te podemos ayudar?" rows="4" required></textarea>
+        <button type="submit">Enviar Mensaje</button>
+        <p id="mensaje-envio" class="oculto">¡Gracias! Tu mensaje fue enviado.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<aside id="carrito-panel">
+  <h3>Tu Carrito</h3>
+  <div id="carrito-items"></div>
+  <p class="total-carrito">Total: $<span id="carrito-total">0</span></p>
+  <button id="btn-vaciar">Vaciar carrito</button>
+  <button id="btn-checkout">Finalizar pedido por WhatsApp</button>
+  <button class="btn-seguir" onclick="document.getElementById('carrito-panel').classList.remove('abierto')">Seguir comprando</button>
+</aside>
+
+<div id="chatbot">
+  <div id="chatbot-header">Asistente E/G <button id="cerrar-chat">✕</button></div>
+  <div id="chatbot-mensajes"></div>
+  <div id="chatbot-opciones"></div>
+</div>
+<button id="abrir-chat">💬</button>
+
+<footer>© 2025 Pulseras E/G — Hecho a mano</footer>
+
+<script>
+const productos = [
+  { id: 1, nombre: 'Pulsera Personalizada - Letras', precio: 10, img: 'img/foto1.jpg' },
+  { id: 2, nombre: 'Pulsera de Flores - Azul y Amarillo', precio: 12, img: 'img/foto2.jpg' },
+  { id: 3, nombre: 'Brazalete Gato', precio: 15, img: 'img/foto3.jpg' },
+  { id: 4, nombre: 'Pulsera Corazón - Diseño Negro', precio: 18, img: 'img/foto4.jpg' },
+  { id: 5, nombre: 'Brazalete Ancho', precio: 20, img: 'img/foto5.jpg' },
+  { id: 6, nombre: 'Set Primaveral - Flores Colgantes', precio: 25, img: 'img/foto6.jpg' },
+  { id: 7, nombre: 'Pulsera Geométrica - Colores Vivos', precio: 15, img: 'img/foto7.jpg' }
+];
+
+const lista = document.getElementById('lista-productos');
+productos.forEach(p => {
+  const div = document.createElement('div');
+  div.className = 'producto';
+  div.innerHTML = `<img src="${p.img}" alt="${p.nombre}" onerror="this.src='https://via.placeholder.com/200x200?text=Foto+no+encontrada'"><h3>${p.nombre}</h3><p class="precio">$${p.precio}</p><button onclick="agregarAlCarrito(${p.id})">Agregar al carrito</button>`;
+  lista.appendChild(div);
+});
+
+let carrito = JSON.parse(localStorage.getItem('carritoEG')) || [];
+function guardarCarrito() { localStorage.setItem('carritoEG', JSON.stringify(carrito)); }
+function agregarAlCarrito(id) {
+  const producto = productos.find(p => p.id === id);
+  const existente = carrito.find(item => item.id === id);
+  if (existente) existente.cantidad++;
+  else carrito.push({ ...producto, cantidad: 1 });
+  guardarCarrito(); actualizarCarrito();
+  document.getElementById('carrito-panel').classList.add('abierto'); 
+}
+function cambiarCantidad(id, delta) {
+  const item = carrito.find(i => i.id === id);
+  if (!item) return;
+  item.cantidad += delta;
+  if (item.cantidad <= 0) carrito = carrito.filter(i => i.id !== id);
+  guardarCarrito(); actualizarCarrito();
+}
+function actualizarCarrito() {
+  const contenedor = document.getElementById('carrito-items');
+  const totalSpan = document.getElementById('carrito-total');
+  const contador = document.getElementById('contador-carrito');
+  contenedor.innerHTML = '';
+  let total = 0, cantidadTotal = 0;
+  carrito.forEach(item => {
+    total += item.precio * item.cantidad;
+    cantidadTotal += item.cantidad;
+    const div = document.createElement('div');
+    div.className = 'item';
+    div.innerHTML = `<span>${item.nombre}</span><span><button onclick="cambiarCantidad(${item.id},-1)">−</button> ${item.cantidad} <button onclick="cambiarCantidad(${item.id},1)">+</button></span>`;
+    contenedor.appendChild(div);
+  });
+  totalSpan.textContent = total;
+  contador.textContent = cantidadTotal;
+}
+document.getElementById('btn-carrito').addEventListener('click', () => document.getElementById('carrito-panel').classList.toggle('abierto'));
+document.getElementById('btn-vaciar').addEventListener('click', () => { carrito = []; guardarCarrito(); actualizarCarrito(); });
+document.getElementById('btn-checkout').addEventListener('click', () => {
+  if (carrito.length === 0) { alert('Tu carrito está vacío.'); return; }
+  let mensaje = 'Hola, quiero pedir:%0A';
+  carrito.forEach(item => { mensaje += `- ${item.nombre} x${item.cantidad} ($${item.precio * item.cantidad})%0A`; });
+  const total = carrito.reduce((s, i) => s + i.precio * i.cantidad, 0);
+  mensaje += `Total: $${total}`;
+  const numero = '50765517708'; 
+  window.open(`https://wa.me/${numero}?text=${mensaje}`, '_blank');
+});
+actualizarCarrito();
+
+const preguntas = [
+  { texto: '¿Qué buscas transmitir cuando te pones un accesorio?', opciones: ['Autenticidad', 'Elegancia', 'Energía'] },
+  { texto: '¿Qué valoras más al comprar algo hecho a mano?', opciones: ['La historia detrás', 'Que sea único', 'La calidad del detalle'] },
+  { texto: '¿Para quién es tu próxima pulsera?', opciones: ['Para mí', 'Para regalar', 'Para combinar'] }
+];
+let indicePregunta = 0;
+const contenedorPregunta = document.getElementById('pregunta-actual');
+const contenedorOpciones = document.getElementById('opciones');
+const resultadoDiv = document.getElementById('resultado-test');
+function mostrarPregunta() {
+  if (indicePregunta >= preguntas.length) { mostrarResultado(); return; }
+  contenedorPregunta.innerHTML = `<h3 style="margin-bottom:1rem; color:#333;">${preguntas[indicePregunta].texto}</h3>`;
+  contenedorOpciones.innerHTML = '';
+  preguntas[indicePregunta].opciones.forEach(op => {
+    const btn = document.createElement('button');
+    btn.textContent = op;
+    btn.onclick = () => { indicePregunta++; mostrarPregunta(); };
+    contenedorOpciones.appendChild(btn);
+  });
+}
+function mostrarResultado() {
+  contenedorPregunta.innerHTML = '';
+  contenedorOpciones.innerHTML = '';
+  resultadoDiv.classList.remove('oculto');
+  resultadoDiv.innerHTML = `<h3 style="color:#43a047; margin-bottom:1rem;">Tu resultado</h3><p>Tienes un estilo propio que no se deja llevar por las tendencias masivas. Valoras lo hecho a mano porque entiendes que cada pieza tiene una historia única. A veces sientes que la moda rápida te quita individualidad.</p><p style="margin-top:1rem;"><strong>En Pulseras E/G diseñamos piezas exclusivas para ti.</strong> Usa el código <strong>ALMA10</strong> para un 10% de descuento.</p><button onclick="location.reload()" style="margin-top:1.5rem; background:#43a047; color:#fff; border:none; padding:0.6rem 1rem; border-radius:6px; cursor:pointer;">Volver a hacer el test</button>`;
+}
+mostrarPregunta();
+
+const chat = document.getElementById('chatbot');
+const abrir = document.getElementById('abrir-chat');
+const cerrar = document.getElementById('cerrar-chat');
+const mensajes = document.getElementById('chatbot-mensajes');
+const opciones = document.getElementById('chatbot-opciones');
+abrir.addEventListener('click', () => {
+  chat.classList.toggle('activo');
+  if (mensajes.innerHTML === '') {
+    mensajes.innerHTML = '<p><strong>Asistente:</strong> ¡Hola! Bienvenido a Pulseras E/G. ¿En qué te puedo ayudar hoy?</p>';
+    mostrarOpciones();
+  }
+});
+cerrar.addEventListener('click', () => chat.classList.remove('activo'));
+function mostrarOpciones() {
+  opciones.innerHTML = '';
+  const listaOps = [
+    { texto: '1. Ver catálogo', accion: () => { document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth' }); chat.classList.remove('activo'); } },
+    { texto: '2. ¿Cómo uso mi cupón?', accion: () => { mensajes.innerHTML += '<p><strong>Asistente:</strong> ¡Fácil! Agrega tus pulseras al carrito, da clic en "Finalizar por WhatsApp" y menciona el código ALMA10.</p>'; } },
+    { texto: '3. Hablar con una persona', accion: () => { window.open('https://wa.me/50765517708', '_blank'); } }
+  ];
+  listaOps.forEach(op => {
+    const btn = document.createElement('button');
+    btn.textContent = op.texto;
+    btn.onclick = op.accion;
+    opciones.appendChild(btn);
+  });
+}
+
+document.getElementById('form-contacto').addEventListener('submit', function(e) {
+  e.preventDefault();
+  document.getElementById('mensaje-envio').classList.remove('oculto');
+  this.reset();
+});
+</script>
+</body>
+</html>
